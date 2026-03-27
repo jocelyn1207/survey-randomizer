@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>問卷載入中</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f7f8fb;
+      color: #1f2937;
+    }
+    .card {
+      width: min(92vw, 520px);
+      background: white;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      text-align: center;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 4px solid #dbe3f1;
+      border-top-color: #4f6ea9;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 18px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    p { margin: 8px 0 0; line-height: 1.6; }
+    a { color: #4f6ea9; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="spinner"></div>
+    <p>問卷載入中，請稍候…</p>
+    <p id="fallback" style="display:none;">
+      若未自動跳轉，請點擊
+      <a id="manualLink" href="#">這裡</a>。
+    </p>
+  </div>
+
+  <script>
+    const URL_A = "https://www.surveycake.com/s/7qvp3"; // A：高LTS × 高LQS
+    const URL_B = "https://www.surveycake.com/s/YVndz"; // B：高LTS × 低LQS
+    const URL_C = "https://www.surveycake.com/s/42vYB"; // C：低LTS × 高LQS
+    const URL_D = "https://www.surveycake.com/s/XmnLM"; // D：低LTS × 低LQS
+
+    const targets = [
+      { url: URL_A, group: "A" },
+      { url: URL_B, group: "B" },
+      { url: URL_C, group: "C" },
+      { url: URL_D, group: "D" }
+    ];
+
+    const pick = targets[Math.floor(Math.random() * targets.length)];
+    const finalUrl = pick.url + (pick.url.includes("?") ? "&" : "?") + "group=" + encodeURIComponent(pick.group);
+
+    const manualLink = document.getElementById("manualLink");
+    manualLink.href = finalUrl;
+    document.getElementById("fallback").style.display = "block";
+
+    setTimeout(() => {
+      window.location.replace(finalUrl);
+    }, 500);
+  </script>
+</body>
+</html>
